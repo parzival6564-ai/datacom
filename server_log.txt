@@ -1,0 +1,44 @@
+[Server] Client 2'ye baglandi: 127.0.0.1:5001
+[Server] Client 1 bekleniyor: 127.0.0.1:5000
+[Server] Client 1 baglandi: 127.0.0.1:57853
+
+=== [2026-12-08 10:36:13] Yeni paket ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+Senaryo   : No Error
+Islem     : Hata enjekte edilmedi.
+DATA (yeni): 'TEMP=28.5;HUM=65;AIR=42'
+[Server] Paket Client 2'ye iletildi.
+
+=== [2026-12-08 10:36:15] Yeni paket ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+Senaryo   : Character Deletion
+Islem     : index 22 konumundaki '2' karakteri silindi (uzunluk 23 -> 22).
+DATA (yeni): 'TEMP=28.5;HUM=65;AIR=4'
+[Server] Paket Client 2'ye iletildi.
+
+=== [2026-12-08 10:36:18] Yeni paket ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+Senaryo   : Multiple Bit Flips
+Islem     : 2 farkli bit ters cevrildi, global bit konumlari (MSB-first): [103, 137]
+    byte[12] 01001101 -> 01001100  ('M' -> 'L')
+    byte[17] 01000001 -> 00000001  ('A' -> '\x01')
+DATA (yeni): 'TEMP=28.5;HUL=65;\x01IR=42'
+[Server] Paket Client 2'ye iletildi.
+
+=== [2026-12-08 10:36:21] Yeni paket ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+Senaryo   : Burst Error
+Islem     : 8 bitlik ardisik blok bozuldu: bit 105..112 (MSB-first)
+    byte[13] 00111101 -> 01000010  ('=' -> 'B')
+    byte[14] 00110110 -> 10110110  ('6' -> '¶')
+DATA (yeni): 'TEMP=28.5;HUMB¶5;AIR=42'
+[Server] Paket Client 2'ye iletildi.
+[Server] Client 1 baglantiyi kapatti.

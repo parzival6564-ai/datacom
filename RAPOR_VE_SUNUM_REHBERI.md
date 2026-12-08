@@ -2,7 +2,7 @@
 
 Teslim: **13 Aralik 2026** (3 .py, .pcapng, ekran goruntuleri, 7 bolumluk rapor) - Sunum: **14-18 Aralik 2026**
 
-> Rapor basliklari hocanin docx'inden alindi (bkz. RAPOR_TASLAGI.md). Bolum 4'teki iskelet eski varsayimdir; gecerli olan RAPOR_TASLAGI.md'dir.
+> Rapor basliklari hocanin docx'inden alindi (bkz. rapor/RAPOR_TR.md ve rapor/REPORT_EN.md). Bolum 4'teki iskelet eski varsayimdir; gecerli olanlar rapor/ klasorundeki dosyalardir.
 
 ---
 ## 1. Canli sunum akisi (4 senaryo)

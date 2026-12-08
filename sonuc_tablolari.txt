@@ -1,0 +1,69 @@
+SS-4: Client 2 sonuc tablolari (Wireshark kaydiyla ayni calistirma)
+DATA (gonderilen): TEMP=28.5;HUM=65;AIR=42
+
+##### Paket 1: No Error #####
+Server islemi : Hata enjekte edilmedi.
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'  (uzunluk 23 bayt)
++--------------------+----------------------------+----------------------------+------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result     |
++--------------------+----------------------------+----------------------------+------------+
+| Parity Bit         | 1                          | 1                          | DATA OK    |
+| 2D Parity          | 11001110010001001011111... | 11001110010001001011111... | DATA OK    |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE07F909EBA    | DATA OK    |
+| Hamming Correction | -                          | -                          | NOT NEEDED |
++--------------------+----------------------------+----------------------------+------------+
+GENEL SONUC     : DATA OK
+
+
+##### Paket 2: Character Deletion #####
+Server islemi : index 22 konumundaki '2' karakteri silindi (uzunluk 23 -> 22).
+DATA      : 'TEMP=28.5;HUM=65;AIR=4'  (uzunluk 22 bayt)
++--------------------+----------------------------+----------------------------+------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                             |
++--------------------+----------------------------+----------------------------+------------------------------------+
+| Parity Bit         | 1                          | 0                          | ERROR DETECTED                     |
+| 2D Parity          | 11001110010001001011111... | 1100111001000100101111_... | ERROR DETECTED                     |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE07F909EB     | ERROR DETECTED                     |
+| Hamming Correction | -                          | -                          | NOT POSSIBLE (uzunluk uyusmazligi) |
++--------------------+----------------------------+----------------------------+------------------------------------+
+2D Parity detay : FRAME/LENGTH MISMATCH: gonderilen 23 satir, alinan 22 satir
+Hamming detay   : FRAME/LENGTH MISMATCH: gonderilen 23 kontrol hanesi, alinan 22 bayt
+GENEL SONUC     : DATA CORRUPTED
+
+
+##### Paket 3: Multiple Bit Flips #####
+Server islemi : 2 farkli bit ters cevrildi, global bit konumlari (MSB-first): [103, 137]
+DATA      : 'TEMP=28.5;HUL=65;\x01IR=42'  (uzunluk 23 bayt)
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                                        |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Parity Bit         | 1                          | 1                          | DATA OK                                       |
+| 2D Parity          | 11001110010001001011111... | 11001110010011001111111... | ERROR DETECTED                                |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC46E07FC09EBA    | ERROR DETECTED                                |
+| Hamming Correction | -                          | -                          | CORRECTED (Parity + 2D Parity ile dogrulandi) |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+2D Parity detay : hatali satirlar(byte): [12, 17], hatali sutunlar(bit, MSB=0): [1, 7]
+Hamming detay   : sendrom != 0 olan byte indeksleri: [12, 17]
+Hamming duzeltme: byte 12/bit 0, byte 17/bit 6
+Duzeltilmis DATA: 'TEMP=28.5;HUM=65;AIR=42'
+GENEL SONUC     : DATA CORRUPTED
+Dikkat: Parity Bit hatayi YAKALAYAMADI (false negative).
+
+
+##### Paket 4: Burst Error #####
+Server islemi : 8 bitlik ardisik blok bozuldu: bit 105..112 (MSB-first)
+DATA      : 'TEMP=28.5;HUMB¶5;AIR=42'  (uzunluk 23 bayt)
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                                        |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Parity Bit         | 1                          | 1                          | DATA OK                                       |
+| 2D Parity          | 11001110010001001011111... | 11001110010000101011111... | ERROR DETECTED                                |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE37F909EBA    | ERROR DETECTED                                |
+| Hamming Correction | -                          | -                          | CORRECTION UNRELIABLE (yanlis duzeltme olasi) |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+2D Parity detay : hatali satirlar(byte): [13, 14], hatali sutunlar(bit, MSB=0): [0, 1, 2, 3, 4, 5, 6, 7]
+Hamming detay   : sendrom != 0 olan byte indeksleri: [14]
+Hamming duzeltme: byte 14/bit 7
+Duzeltilmis DATA: 'TEMP=28.5;HUMB65;AIR=42'
+GENEL SONUC     : DATA CORRUPTED
+Dikkat: Parity Bit hatayi YAKALAYAMADI (false negative).

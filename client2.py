@@ -128,53 +128,9 @@ def check_hamming(data: bytes, sent: str):
 
     fixed = bytes(fixed)
     res["corrected"] = fixed
-    fix_txt = ", ".join(f"byte {i}/bit {b}" for i, b in fixes)
-    # Capraz dogrulama: duzeltilmis veri, Client 1'in Parity ve 2D Parity degerleriyle uyusuyor mu?
-    return res | {"fix_txt": fix_txt, "fixed": fixed}
-
-
-def calculation_steps(data: bytes, ctrl: dict) -> list[str]:
-    """Alici tarafi yeniden hesaplama adimlari (ekranda gosterilir)."""
-    ones = to_bits(data).count("1")
-    out = ["--- [1] PARITY BIT (even) ---",
-           f"  alinan DATA: toplam bit = {len(data) * 8}, '1' sayisi = {ones}",
-           f"  hesaplanan = {ones % 2} | gonderilen = {ctrl['PARITY']}"]
-
-    rows, cols = two_d_parity(data).split("_")
-    s_rows, _, s_cols = ctrl["2DPARITY"].partition("_")
-    out += ["", "--- [2] 2D PARITY ---",
-            "  idx char  bit7..bit0  satir(hesap) satir(gonderilen)"]
-    for i, b in enumerate(data):
-        sent = s_rows[i] if i < len(s_rows) else "-"
-        mark = "" if sent == rows[i] else "   <-- FARKLI"
-        out.append(f"  {i:>3} {chr(b)!r:<5} {b:08b}  {rows[i]:^12} {sent:^17}{mark}")
-    for i in range(len(data), len(s_rows)):
-        out.append(f"  {i:>3} (alinmadi - gonderilende var)               {s_rows[i]:^17}   <-- FARKLI")
-    out.append(f"  sutun hesap      : {cols}")
-    out.append(f"  sutun gonderilen : {s_cols}")
-
-    out += ["", "--- [3] HAMMING (12,8) ---",
-            "  idx char  veri       gonderilen hesaplanan sendrom  durum"]
-    sent_h = ctrl["HAMMING"]
-    for i, b in enumerate(data):
-        calc = hamming_check(b)
-        try:
-            sent = int(sent_h[i], 16)
-        except (IndexError, ValueError):
-            out.append(f"  {i:>3} {chr(b)!r:<5} {b:08b}  {'-':^10} {calc:^9X} {'-':^7}  FARKLI (gonderilende yok)")
-            continue
-        syn = calc ^ sent
-        if syn == 0:
-            state = "OK"
-        elif syn in DATA_POS:
-            state = f"TEK BIT HATASI -> bit{7 - DATA_POS.index(syn)} duzeltilebilir"
-        else:
-            state = "COKLU BIT HATASI (duzeltilemez)"
-        out.append(f"  {i:>3} {chr(b)!r:<5} {b:08b}  {sent:^10X} {calc:^9X} {syn:^7}  {state}")
-    for i in range(len(data), len(sent_h)):
-        out.append(f"  {i:>3} (alinmadi - gonderilende var)   {sent_h[i]:^10}   <-- FARKLI")
-    out.append("")
-    return out
+    res["fix_txt"] = ", ".join(f"byte {i}/bit {b}" for i, b in fixes)
+    # Duzeltilmis verinin Parity / 2D Parity ile capraz dogrulamasi process() icinde yapilir.
+    return res
 
 
 # --------------------------------------------------------------------------
@@ -254,7 +210,7 @@ def process(line: bytes, addr) -> None:
     if not h["ok"] and h["detail"]:
         out.append(f"Hamming detay   : {h['detail']}")
     if corrected is not None and not h["ok"]:
-        out.append(f"Hamming duzeltme: {h.get('fix_txt', '')}")
+        out.append(f"Hamming duzeltme: {h['fix_txt']}")
         out.append(f"Duzeltilmis DATA: {corrected.decode('latin-1')!r}")
 
     overall = "DATA OK" if (p_ok and d_ok and h["ok"]) else "DATA CORRUPTED"

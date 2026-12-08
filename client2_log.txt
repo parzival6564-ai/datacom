@@ -1,0 +1,304 @@
+
+=== [2026-12-08 10:36:13] Paket alindi (kaynak 127.0.0.1:57851, 116 bayt) ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=42'  (uzunluk 23 bayt)
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+
+--- [1] PARITY BIT (even) ---
+  alinan DATA: toplam bit = 184, '1' sayisi = 83
+  hesaplanan = 1 | gonderilen = 1
+
+--- [2] 2D PARITY ---
+  idx char  bit7..bit0  satir(hesap) satir(gonderilen)
+    0 'T'   01010100       1               1        
+    1 'E'   01000101       1               1        
+    2 'M'   01001101       0               0        
+    3 'P'   01010000       0               0        
+    4 '='   00111101       1               1        
+    5 '2'   00110010       1               1        
+    6 '8'   00111000       1               1        
+    7 '.'   00101110       0               0        
+    8 '5'   00110101       0               0        
+    9 ';'   00111011       1               1        
+   10 'H'   01001000       0               0        
+   11 'U'   01010101       0               0        
+   12 'M'   01001101       0               0        
+   13 '='   00111101       1               1        
+   14 '6'   00110110       0               0        
+   15 '5'   00110101       0               0        
+   16 ';'   00111011       1               1        
+   17 'A'   01000001       0               0        
+   18 'I'   01001001       1               1        
+   19 'R'   01010010       1               1        
+   20 '='   00111101       1               1        
+   21 '4'   00110100       1               1        
+   22 '2'   00110010       1               1        
+  sutun hesap      : 00101111
+  sutun gonderilen : 00101111
+
+--- [3] HAMMING (12,8) ---
+  idx char  veri       gonderilen hesaplanan sendrom  durum
+    0 'T'   01010100      8          8        0     OK
+    1 'E'   01000101      3          3        0     OK
+    2 'M'   01001101      A          A        0     OK
+    3 'P'   01010000      2          2        0     OK
+    4 '='   00111101      E          E        0     OK
+    5 '2'   00110010      A          A        0     OK
+    6 '8'   00111000      8          8        0     OK
+    7 '.'   00101110      E          E        0     OK
+    8 '5'   00110101      7          7        0     OK
+    9 ';'   00111011      F          F        0     OK
+   10 'H'   01001000      C          C        0     OK
+   11 'U'   01010101      4          4        0     OK
+   12 'M'   01001101      A          A        0     OK
+   13 '='   00111101      E          E        0     OK
+   14 '6'   00110110      0          0        0     OK
+   15 '5'   00110101      7          7        0     OK
+   16 ';'   00111011      F          F        0     OK
+   17 'A'   01000001      9          9        0     OK
+   18 'I'   01001001      0          0        0     OK
+   19 'R'   01010010      9          9        0     OK
+   20 '='   00111101      E          E        0     OK
+   21 '4'   00110100      B          B        0     OK
+   22 '2'   00110010      A          A        0     OK
+
++--------------------+----------------------------+----------------------------+------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result     |
++--------------------+----------------------------+----------------------------+------------+
+| Parity Bit         | 1                          | 1                          | DATA OK    |
+| 2D Parity          | 11001110010001001011111... | 11001110010001001011111... | DATA OK    |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE07F909EBA    | DATA OK    |
+| Hamming Correction | -                          | -                          | NOT NEEDED |
++--------------------+----------------------------+----------------------------+------------+
+GENEL SONUC     : DATA OK
+
+=== [2026-12-08 10:36:15] Paket alindi (kaynak 127.0.0.1:57851, 115 bayt) ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUM=65;AIR=4'  (uzunluk 22 bayt)
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+
+--- [1] PARITY BIT (even) ---
+  alinan DATA: toplam bit = 176, '1' sayisi = 80
+  hesaplanan = 0 | gonderilen = 1
+
+--- [2] 2D PARITY ---
+  idx char  bit7..bit0  satir(hesap) satir(gonderilen)
+    0 'T'   01010100       1               1        
+    1 'E'   01000101       1               1        
+    2 'M'   01001101       0               0        
+    3 'P'   01010000       0               0        
+    4 '='   00111101       1               1        
+    5 '2'   00110010       1               1        
+    6 '8'   00111000       1               1        
+    7 '.'   00101110       0               0        
+    8 '5'   00110101       0               0        
+    9 ';'   00111011       1               1        
+   10 'H'   01001000       0               0        
+   11 'U'   01010101       0               0        
+   12 'M'   01001101       0               0        
+   13 '='   00111101       1               1        
+   14 '6'   00110110       0               0        
+   15 '5'   00110101       0               0        
+   16 ';'   00111011       1               1        
+   17 'A'   01000001       0               0        
+   18 'I'   01001001       1               1        
+   19 'R'   01010010       1               1        
+   20 '='   00111101       1               1        
+   21 '4'   00110100       1               1        
+   22 (alinmadi - gonderilende var)                       1           <-- FARKLI
+  sutun hesap      : 00011101
+  sutun gonderilen : 00101111
+
+--- [3] HAMMING (12,8) ---
+  idx char  veri       gonderilen hesaplanan sendrom  durum
+    0 'T'   01010100      8          8        0     OK
+    1 'E'   01000101      3          3        0     OK
+    2 'M'   01001101      A          A        0     OK
+    3 'P'   01010000      2          2        0     OK
+    4 '='   00111101      E          E        0     OK
+    5 '2'   00110010      A          A        0     OK
+    6 '8'   00111000      8          8        0     OK
+    7 '.'   00101110      E          E        0     OK
+    8 '5'   00110101      7          7        0     OK
+    9 ';'   00111011      F          F        0     OK
+   10 'H'   01001000      C          C        0     OK
+   11 'U'   01010101      4          4        0     OK
+   12 'M'   01001101      A          A        0     OK
+   13 '='   00111101      E          E        0     OK
+   14 '6'   00110110      0          0        0     OK
+   15 '5'   00110101      7          7        0     OK
+   16 ';'   00111011      F          F        0     OK
+   17 'A'   01000001      9          9        0     OK
+   18 'I'   01001001      0          0        0     OK
+   19 'R'   01010010      9          9        0     OK
+   20 '='   00111101      E          E        0     OK
+   21 '4'   00110100      B          B        0     OK
+   22 (alinmadi - gonderilende var)       A        <-- FARKLI
+
++--------------------+----------------------------+----------------------------+------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                             |
++--------------------+----------------------------+----------------------------+------------------------------------+
+| Parity Bit         | 1                          | 0                          | ERROR DETECTED                     |
+| 2D Parity          | 11001110010001001011111... | 1100111001000100101111_... | ERROR DETECTED                     |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE07F909EB     | ERROR DETECTED                     |
+| Hamming Correction | -                          | -                          | NOT POSSIBLE (uzunluk uyusmazligi) |
++--------------------+----------------------------+----------------------------+------------------------------------+
+2D Parity detay : FRAME/LENGTH MISMATCH: gonderilen 23 satir, alinan 22 satir
+Hamming detay   : FRAME/LENGTH MISMATCH: gonderilen 23 kontrol hanesi, alinan 22 bayt
+GENEL SONUC     : DATA CORRUPTED
+
+=== [2026-12-08 10:36:18] Paket alindi (kaynak 127.0.0.1:57851, 116 bayt) ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUL=65;\x01IR=42'  (uzunluk 23 bayt)
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+
+--- [1] PARITY BIT (even) ---
+  alinan DATA: toplam bit = 184, '1' sayisi = 81
+  hesaplanan = 1 | gonderilen = 1
+
+--- [2] 2D PARITY ---
+  idx char  bit7..bit0  satir(hesap) satir(gonderilen)
+    0 'T'   01010100       1               1        
+    1 'E'   01000101       1               1        
+    2 'M'   01001101       0               0        
+    3 'P'   01010000       0               0        
+    4 '='   00111101       1               1        
+    5 '2'   00110010       1               1        
+    6 '8'   00111000       1               1        
+    7 '.'   00101110       0               0        
+    8 '5'   00110101       0               0        
+    9 ';'   00111011       1               1        
+   10 'H'   01001000       0               0        
+   11 'U'   01010101       0               0        
+   12 'L'   01001100       1               0           <-- FARKLI
+   13 '='   00111101       1               1        
+   14 '6'   00110110       0               0        
+   15 '5'   00110101       0               0        
+   16 ';'   00111011       1               1        
+   17 '\x01' 00000001       1               0           <-- FARKLI
+   18 'I'   01001001       1               1        
+   19 'R'   01010010       1               1        
+   20 '='   00111101       1               1        
+   21 '4'   00110100       1               1        
+   22 '2'   00110010       1               1        
+  sutun hesap      : 01101110
+  sutun gonderilen : 00101111
+
+--- [3] HAMMING (12,8) ---
+  idx char  veri       gonderilen hesaplanan sendrom  durum
+    0 'T'   01010100      8          8        0     OK
+    1 'E'   01000101      3          3        0     OK
+    2 'M'   01001101      A          A        0     OK
+    3 'P'   01010000      2          2        0     OK
+    4 '='   00111101      E          E        0     OK
+    5 '2'   00110010      A          A        0     OK
+    6 '8'   00111000      8          8        0     OK
+    7 '.'   00101110      E          E        0     OK
+    8 '5'   00110101      7          7        0     OK
+    9 ';'   00111011      F          F        0     OK
+   10 'H'   01001000      C          C        0     OK
+   11 'U'   01010101      4          4        0     OK
+   12 'L'   01001100      A          6       12     TEK BIT HATASI -> bit0 duzeltilebilir
+   13 '='   00111101      E          E        0     OK
+   14 '6'   00110110      0          0        0     OK
+   15 '5'   00110101      7          7        0     OK
+   16 ';'   00111011      F          F        0     OK
+   17 '\x01' 00000001      9          C        5     TEK BIT HATASI -> bit6 duzeltilebilir
+   18 'I'   01001001      0          0        0     OK
+   19 'R'   01010010      9          9        0     OK
+   20 '='   00111101      E          E        0     OK
+   21 '4'   00110100      B          B        0     OK
+   22 '2'   00110010      A          A        0     OK
+
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                                        |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Parity Bit         | 1                          | 1                          | DATA OK                                       |
+| 2D Parity          | 11001110010001001011111... | 11001110010011001111111... | ERROR DETECTED                                |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC46E07FC09EBA    | ERROR DETECTED                                |
+| Hamming Correction | -                          | -                          | CORRECTED (Parity + 2D Parity ile dogrulandi) |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+2D Parity detay : hatali satirlar(byte): [12, 17], hatali sutunlar(bit, MSB=0): [1, 7]
+Hamming detay   : sendrom != 0 olan byte indeksleri: [12, 17]
+Hamming duzeltme: byte 12/bit 0, byte 17/bit 6
+Duzeltilmis DATA: 'TEMP=28.5;HUM=65;AIR=42'
+GENEL SONUC     : DATA CORRUPTED
+Dikkat: Parity Bit hatayi YAKALAYAMADI (false negative).
+
+=== [2026-12-08 10:36:21] Paket alindi (kaynak 127.0.0.1:57851, 116 bayt) ===
+SENSOR_ID : SENSOR01
+DATA      : 'TEMP=28.5;HUMB¶5;AIR=42'  (uzunluk 23 bayt)
+CONTROL   : PARITY:1;2DPARITY:11001110010001001011111_00101111;HAMMING:83A2EA8E7FC4AE07F909EBA
+
+--- [1] PARITY BIT (even) ---
+  alinan DATA: toplam bit = 184, '1' sayisi = 81
+  hesaplanan = 1 | gonderilen = 1
+
+--- [2] 2D PARITY ---
+  idx char  bit7..bit0  satir(hesap) satir(gonderilen)
+    0 'T'   01010100       1               1        
+    1 'E'   01000101       1               1        
+    2 'M'   01001101       0               0        
+    3 'P'   01010000       0               0        
+    4 '='   00111101       1               1        
+    5 '2'   00110010       1               1        
+    6 '8'   00111000       1               1        
+    7 '.'   00101110       0               0        
+    8 '5'   00110101       0               0        
+    9 ';'   00111011       1               1        
+   10 'H'   01001000       0               0        
+   11 'U'   01010101       0               0        
+   12 'M'   01001101       0               0        
+   13 'B'   01000010       0               1           <-- FARKLI
+   14 '¶'   10110110       1               0           <-- FARKLI
+   15 '5'   00110101       0               0        
+   16 ';'   00111011       1               1        
+   17 'A'   01000001       0               0        
+   18 'I'   01001001       1               1        
+   19 'R'   01010010       1               1        
+   20 '='   00111101       1               1        
+   21 '4'   00110100       1               1        
+   22 '2'   00110010       1               1        
+  sutun hesap      : 11010000
+  sutun gonderilen : 00101111
+
+--- [3] HAMMING (12,8) ---
+  idx char  veri       gonderilen hesaplanan sendrom  durum
+    0 'T'   01010100      8          8        0     OK
+    1 'E'   01000101      3          3        0     OK
+    2 'M'   01001101      A          A        0     OK
+    3 'P'   01010000      2          2        0     OK
+    4 '='   00111101      E          E        0     OK
+    5 '2'   00110010      A          A        0     OK
+    6 '8'   00111000      8          8        0     OK
+    7 '.'   00101110      E          E        0     OK
+    8 '5'   00110101      7          7        0     OK
+    9 ';'   00111011      F          F        0     OK
+   10 'H'   01001000      C          C        0     OK
+   11 'U'   01010101      4          4        0     OK
+   12 'M'   01001101      A          A        0     OK
+   13 'B'   01000010      E          E        0     OK
+   14 '¶'   10110110      0          3        3     TEK BIT HATASI -> bit7 duzeltilebilir
+   15 '5'   00110101      7          7        0     OK
+   16 ';'   00111011      F          F        0     OK
+   17 'A'   01000001      9          9        0     OK
+   18 'I'   01001001      0          0        0     OK
+   19 'R'   01010010      9          9        0     OK
+   20 '='   00111101      E          E        0     OK
+   21 '4'   00110100      B          B        0     OK
+   22 '2'   00110010      A          A        0     OK
+
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Method             | Sent (Client1)             | Recomputed (Client2)       | Result                                        |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+| Parity Bit         | 1                          | 1                          | DATA OK                                       |
+| 2D Parity          | 11001110010001001011111... | 11001110010000101011111... | ERROR DETECTED                                |
+| Hamming Detection  | 83A2EA8E7FC4AE07F909EBA    | 83A2EA8E7FC4AE37F909EBA    | ERROR DETECTED                                |
+| Hamming Correction | -                          | -                          | CORRECTION UNRELIABLE (yanlis duzeltme olasi) |
++--------------------+----------------------------+----------------------------+-----------------------------------------------+
+2D Parity detay : hatali satirlar(byte): [13, 14], hatali sutunlar(bit, MSB=0): [0, 1, 2, 3, 4, 5, 6, 7]
+Hamming detay   : sendrom != 0 olan byte indeksleri: [14]
+Hamming duzeltme: byte 14/bit 7
+Duzeltilmis DATA: 'TEMP=28.5;HUMB65;AIR=42'
+GENEL SONUC     : DATA CORRUPTED
+Dikkat: Parity Bit hatayi YAKALAYAMADI (false negative).
